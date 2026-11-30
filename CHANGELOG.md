@@ -5,6 +5,10 @@ All notable changes to the `Threecommerce_OneStepCheckout` module are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.9
+
+- Fix (Hyvä): ricaricando la pagina, tornando indietro col browser o rientrando dopo un pagamento non riuscito, il metodo di spedizione già scelto non veniva ripreso dal carrello. La sezione Pagamento diceva "Completa i dati sopra per vedere i metodi di pagamento" anche con tutti i dati compilati, mentre il browser poteva ancora mostrare selezionato il radio della spedizione. Ora `mount()` riprende dal quote il metodo di spedizione e quello di pagamento (se ancora disponibili).
+
 ## 1.2.8
 
 - Compatibile con la build CSP di Alpine (tema `Hyva/default-csp`, policy senza `unsafe-eval`): `x-data` senza argomenti (la configurazione del place-order passa dall'attributo `data-osc-config`), pannelli apribili (condizioni e riepilogo ordine) come componente registrato `oscToggle`, handler dell'evento `osc:place-order` come metodo. Nessun cambio di comportamento.
