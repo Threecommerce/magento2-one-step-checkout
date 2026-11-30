@@ -5,6 +5,11 @@ All notable changes to the `Threecommerce_OneStepCheckout` module are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.10
+
+- Nuovo: durante l'invio dell'ordine e l'elaborazione del pagamento compare un overlay a tutto schermo (sfondo oscurato, spinner, "Stiamo elaborando il pagamento… Non chiudere e non ricaricare questa pagina."), su Hyvä e su Breeze. Resta visibile fino al redirect (pagina di conferma o gateway di pagamento); se la validazione o l'ordine falliscono si chiude e mostra l'errore. Tornando indietro col browser dalla pagina del gateway (cache back/forward) l'overlay viene tolto e il pulsante riattivato.
+- Hyvä: il pulsante "Concludi ordine" usa `notBusy` invece di `!busy`, così il template funziona anche con la build CSP di Alpine.
+
 ## 1.2.9
 
 - Fix (Hyvä): ricaricando la pagina, tornando indietro col browser o rientrando dopo un pagamento non riuscito, il metodo di spedizione già scelto non veniva ripreso dal carrello. La sezione Pagamento diceva "Completa i dati sopra per vedere i metodi di pagamento" anche con tutti i dati compilati, mentre il browser poteva ancora mostrare selezionato il radio della spedizione. Ora `mount()` riprende dal quote il metodo di spedizione e quello di pagamento (se ancora disponibili).
