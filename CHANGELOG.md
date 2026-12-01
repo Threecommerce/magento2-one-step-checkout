@@ -5,6 +5,11 @@ All notable changes to the `Threecommerce_OneStepCheckout` module are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.12
+
+- Fix (Hyvä): su mobile il riepilogo ordine è chiuso già nell'HTML del server (`hidden lg:block`). Prima si chiudeva solo all'avvio di Alpine e il modulo sotto si spostava: layout shift di 0,17 e Performance a 91 su Lighthouse mobile. Il getter `panelClass` di `oscToggle` ora attiva o toglie solo `hidden`.
+- Accessibilità (Hyvä): le tendine paese, provincia e indirizzi salvati (spedizione e fatturazione) hanno un `aria-label`, perché prima non avevano un nome leggibile dagli screen reader. Lo SKU e la scritta "Calcolato al passo successivo" nel riepilogo, e le scritte del checkout rapido, passano da `text-gray-400` a `text-gray-500` per il contrasto minimo 4,5:1.
+
 ## 1.2.11
 
 - Fix (Hyvä): nome, cognome, azienda, indirizzo e telefono vengono salvati sul carrello appena cambiano, non solo all'invio dell'ordine. Prima il campo compilato dopo CAP/città (di solito il telefono) restava solo nel componente: ricaricando la pagina, tornando indietro o rientrando dopo un pagamento non riuscito spariva, e "Concludi ordine" rispondeva "Please enter your phone number.". Il salvataggio non ricalcola le spedizioni (lo fanno solo CAP, città e provincia).
