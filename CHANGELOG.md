@@ -5,6 +5,10 @@ All notable changes to the `Threecommerce_OneStepCheckout` module are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.13
+
+- Performance (Hyvä): `place-order.js` e `theme-vars.js` vengono caricati con `defer`, così non bloccano più il rendering del checkout e della pagina di conferma. Girano comunque prima di Alpine, che Hyvä carica come modulo in fondo al `<body>`, e registrano i componenti su `alpine:init` come prima.
+
 ## 1.2.12
 
 - Fix (Hyvä): su mobile il riepilogo ordine è chiuso già nell'HTML del server (`hidden lg:block`). Prima si chiudeva solo all'avvio di Alpine e il modulo sotto si spostava: layout shift di 0,17 e Performance a 91 su Lighthouse mobile. Il getter `panelClass` di `oscToggle` ora attiva o toglie solo `hidden`.
