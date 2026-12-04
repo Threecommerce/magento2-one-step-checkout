@@ -5,6 +5,10 @@ All notable changes to the `Threecommerce_OneStepCheckout` module are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.15
+
+- Fix (Hyvä): "Usa un indirizzo di fatturazione diverso" e i suoi campi vengono salvati sul carrello appena cambiano. Prima restavano solo nel componente fino a "Concludi ordine": ricaricando la pagina, tornando indietro o rientrando dopo un pagamento non riuscito il checkout tornava su "Uguale all'indirizzo di spedizione" con i campi vuoti. Al caricamento, un indirizzo di fatturazione sul carrello diverso da quello di spedizione riapre la fatturazione separata con i suoi dati (e l'indirizzo salvato corrispondente per i clienti loggati); con "Uguale" la fatturazione resta una copia della spedizione.
+
 ## 1.2.14
 
 - Fix: con Loki Checkout (o un altro checkout che serve `/checkout` con un controller che implementa solo `HttpGetActionInterface`) e il redirect del checkout nativo attivo, `/checkout` andava in errore 500 (`Call to undefined method ...::getResponse()`). L'observer `RedirectNativeCheckout` ora scrive il redirect sulla risposta HTTP condivisa invece che su `$controller->getResponse()`: `/checkout` torna a reindirizzare al One Step Checkout.
