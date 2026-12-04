@@ -5,6 +5,10 @@ All notable changes to the `Threecommerce_OneStepCheckout` module are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.14
+
+- Fix: con Loki Checkout (o un altro checkout che serve `/checkout` con un controller che implementa solo `HttpGetActionInterface`) e il redirect del checkout nativo attivo, `/checkout` andava in errore 500 (`Call to undefined method ...::getResponse()`). L'observer `RedirectNativeCheckout` ora scrive il redirect sulla risposta HTTP condivisa invece che su `$controller->getResponse()`: `/checkout` torna a reindirizzare al One Step Checkout.
+
 ## 1.2.13
 
 - Performance (Hyvä): `place-order.js` e `theme-vars.js` vengono caricati con `defer`, così non bloccano più il rendering del checkout e della pagina di conferma. Girano comunque prima di Alpine, che Hyvä carica come modulo in fondo al `<body>`, e registrano i componenti su `alpine:init` come prima.
