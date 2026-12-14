@@ -5,6 +5,17 @@ All notable changes to the `Threecommerce_OneStepCheckout` module are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.17
+
+- Traduzioni it_IT: messaggio "You added %1 to your shopping cart" (anche nella variante con link al carrello), che compariva in inglese in cima al checkout dopo l'aggiunta al carrello.
+
+## 1.2.16
+
+- Sicurezza (Hyvä): `$extraBilling` / `$extraAddress` scrivono sugli indirizzi del carrello solo i campi in allowlist (attributi indirizzo del cliente visibili sul frontend + argomento DI `extraFieldsAllowlist`, che include già i campi di threecommerce/m2-italianinvoice). Prima bastava una blocklist e dal browser si potevano impostare `vat_is_valid`, `validated_vat_number`, `vat_request_success` ecc., fingendo una P.IVA UE validata (cambio gruppo cliente, IVA a 0%). Esclusi sempre anche paese/provincia/CAP.
+- Sicurezza (Hyvä): `$shippingMethods` non è più scrivibile dal browser (torna alla lista calcolata dal server) e `selectMethod()` accetta solo una tariffa presente sul carrello; il template ignora voci malformate (prima: errore 500 "Undefined array key carrier").
+- Sicurezza (Hyvä): il login nel checkout applica il CAPTCHA nativo del login cliente (Magento_Captcha, form `user_login`) quando Magento lo richiede (sempre o dopo troppi tentativi falliti) e conta i tentativi come il login nativo; con reCAPTCHA attivo sul login cliente rimanda alla pagina di accesso.
+- Sicurezza: `onestepcheckout/index/registerOrder` e `setNote` accettano solo un carrello di questa sessione (quello per cui è stata aperta la pagina di checkout, o un carrello del cliente loggato), non basta più conoscere il masked cart id; tolta l'esenzione CSRF (vale il controllo standard di Magento, il JS invia già `X-Requested-With`).
+
 ## 1.2.15
 
 - Fix (Hyvä): "Usa un indirizzo di fatturazione diverso" e i suoi campi vengono salvati sul carrello appena cambiano. Prima restavano solo nel componente fino a "Concludi ordine": ricaricando la pagina, tornando indietro o rientrando dopo un pagamento non riuscito il checkout tornava su "Uguale all'indirizzo di spedizione" con i campi vuoti. Al caricamento, un indirizzo di fatturazione sul carrello diverso da quello di spedizione riapre la fatturazione separata con i suoi dati (e l'indirizzo salvato corrispondente per i clienti loggati); con "Uguale" la fatturazione resta una copia della spedizione.
