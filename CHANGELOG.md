@@ -5,6 +5,10 @@ All notable changes to the `Threecommerce_OneStepCheckout` module are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.19
+
+- Hyvä: PayPal Express (Magento_Paypal) funziona nel checkout. Con PayPal selezionato, "Concludi ordine" porta su PayPal (`paypal/express/start`, sul carrello già compilato da Magewire) invece di creare l'ordine via GraphQL; al ritorno l'ordine lo crea Magento_Paypal (con "Skip Order Review Step" attivo). Prima l'ordine veniva creato senza passare da PayPal.
+
 ## 1.2.18
 
 - Hyvä: scegliendo un metodo di pagamento offline con istruzioni in configurazione (es. Bonifico bancario con le coordinate, Contrassegno) le istruzioni compaiono sotto i metodi di pagamento. Prima non si vedevano nel checkout.
