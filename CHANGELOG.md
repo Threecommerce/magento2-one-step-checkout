@@ -5,10 +5,6 @@ All notable changes to the `Threecommerce_OneStepCheckout` module are documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 1.2.17
-
-- Traduzioni it_IT: messaggio "You added %1 to your shopping cart" (anche nella variante con link al carrello), che compariva in inglese in cima al checkout dopo l'aggiunta al carrello.
-
 ## 1.2.16
 
 - Sicurezza (Hyvä): `$extraBilling` / `$extraAddress` scrivono sugli indirizzi del carrello solo i campi in allowlist (attributi indirizzo del cliente visibili sul frontend + argomento DI `extraFieldsAllowlist`, che include già i campi di threecommerce/m2-italianinvoice). Prima bastava una blocklist e dal browser si potevano impostare `vat_is_valid`, `validated_vat_number`, `vat_request_success` ecc., fingendo una P.IVA UE validata (cambio gruppo cliente, IVA a 0%). Esclusi sempre anche paese/provincia/CAP.
